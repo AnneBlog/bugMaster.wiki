@@ -421,3 +421,40 @@
 ### 5.15 mongo操作    
 
 ### 5.16 selenium自动化测试    
+
+### 5.17 第一个网站
+  * app.py
+import web
+
+#from web.template import render
+
+urls = (
+    '/', 'Index'
+)
+
+app = web.application(urls, globals())
+render = web.template.render('E:\\workspace\\gothonweb\\templates\\')
+
+
+class Index(object):
+    def GET(self):
+        greeting = "Hello World"
+        return render.index(greeting=greeting)
+
+if __name__ == "__main__":
+    app.run()
+  * templates\\index.html
+$def with (greeting)
+<html>
+    <head>
+       <title>Gothons Of Planet Percal #25</title>
+    </head>
+
+    <body>
+        $if greeting:
+             <em style = "color:green; font-size:2em;">$greeting</em>.
+        $else:
+             <em>Hello</em>,world!
+    </body>
+
+</html>
